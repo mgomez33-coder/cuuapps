@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pago Confirmado — CUUAPPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #2d1b69 100%);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      color: white; padding: 2rem;
+    }
+    .container { max-width: 500px; width: 100%; text-align: center; }
+    .success-icon {
+      width: 100px; height: 100px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 2rem; font-size: 3rem;
+      animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 20px 60px rgba(16, 185, 129, 0.4);
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px; padding: 2.5rem;
+      animation: slideUp 0.6s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    h1 {
+      font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #fff 0%, #a78bfa 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: rgba(255,255,255,0.7); font-size: 1.1rem; margin-bottom: 2rem; }
+    .amount {
+      font-size: 3rem; font-weight: 800; color: #10b981; margin-bottom: 1.5rem;
+    }
+    .amount small { font-size: 1rem; color: rgba(255,255,255,0.5); font-weight: 400; }
+    .details { text-align: left; margin-bottom: 2rem; }
+    .detail-row {
+      display: flex; justify-content: space-between;
+      padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .detail-label { color: rgba(255,255,255,0.5); font-size: 0.9rem; }
+    .detail-value { color: white; font-weight: 600; font-size: 0.95rem; }
+    .check-email {
+      background: rgba(167, 139, 250, 0.15);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 12px; padding: 1rem;
+      margin-bottom: 2rem; font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+    }
+    .btn {
+      display: inline-block; background: white; color: #1a1a3e;
+      padding: 1rem 2.5rem; border-radius: 50px;
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      transition: all 0.3s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,255,255,0.2); }
+    .powered { margin-top: 2rem; font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="success-icon">✓</div>
+    <div class="card">
+      <h1>¡Pago Exitoso!</h1>
+      <p class="subtitle">Tu transacción se completó correctamente</p>
+      
+      <div class="amount">$100 <small>MXN</small></div>
+
+      <div class="details">
+        <div class="detail-row">
+          <span class="detail-label">Servicio</span>
+          <span class="detail-value">CUUAPPS</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Estado</span>
+          <span class="detail-value" style="color:#10b981;">✓ Pagado</span>
+        </div>
+        <div class="detail-row" id="emailRow" style="display:none;">
+          <span class="detail-label">Email</span>
+          <span class="detail-value" id="emailValue"></span>
+        </div>
+        <div class="detail-row" id="dateRow" style="display:none;">
+          <span class="detail-label">Fecha</span>
+          <span class="detail-value" id="dateValue"></span>
+        </div>
+      </div>
+
+      <div class="check-email">
+        📧 Te enviamos un comprobante de pago a tu correo electrónico.
+      </div>
+
+      <a href="https://cuuapps.com" class="btn">Ir a CUUAPPS →</a>
+    </div>
+    <p class="powered">Procesado con seguridad por Stripe</p>
+  </div>
+
+  <script>
+    // Mostrar info del pago si viene en URL
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get('email');
+    const date = params.get('date');
+    
+    if (email) {
+      document.getElementById('emailRow').style.display = 'flex';
+      document.getElementById('emailValue').textContent = email;
+    }
+    if (date) {
+      document.getElementById('dateRow').style.display = 'flex';
+      document.getElementById('dateValue').textContent = new Date(date).toLocaleDateString('es-MX', { 
+        day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' 
+      });
+    }
+  </script>
+</body>
+</html>
